@@ -51,6 +51,6 @@ class ReleaseServiceTest {
                 new UpdateReleaseCommand("IDEA-1.0", "desc", ReleaseStatus.RELEASED, null, "manager");
 
         // When / Then - the exception must propagate so @Transactional can roll back
-        assertThatThrownBy(() -> releaseService.updateRelease(cmd));
+        assertThatThrownBy(() -> releaseService.updateRelease(cmd)).isInstanceOf(JsonProcessingException.class);
     }
 }
